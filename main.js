@@ -14,8 +14,8 @@
   }
 
   function posterFor(scene) {
-    if (REDUCED.matches) return `media/img/scene${scene}_last.jpg`;
-    return `media/img/scene${scene}${MOBILE.matches ? '_m' : ''}_first.jpg`;
+    if (MOBILE.matches) return `media/img/scene${scene}_m_first.jpg`;
+    return `media/img/scene${scene}_${REDUCED.matches ? 'last' : 'first'}.jpg`;
   }
 
   // Only the hero clip loads with the page; the rest are attached shortly before they are needed,

@@ -124,8 +124,18 @@ img, video { display: block; max-width: 100%; }
   gap: 32px;
   height: 28px;
   align-items: center;
-  color: #fff;
-  mix-blend-mode: difference;
+  color: var(--ink);
+}
+@media (min-width: 1024px) {
+  .site-nav::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 50%;
+    height: 88px;
+    z-index: -1;
+    background: linear-gradient(var(--bg) 68px, transparent);
+    pointer-events: none;
+  }
 }
 .site-nav a {
   font-weight: 600;
@@ -424,8 +434,7 @@ main { position: relative; z-index: 1; }
     gap: 20px;
     padding: var(--gutter);
     background: var(--bg);
-    color: var(--ink);
-    mix-blend-mode: normal;
+    text-align: center;
     opacity: 0;
     visibility: hidden;
     transition: opacity .3s, visibility .3s;
