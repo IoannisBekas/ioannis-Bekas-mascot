@@ -28,7 +28,40 @@
     <div class="art-header">
       <p class="kicker">AI Engineering · Case study · 2026</p>
       <h1>Climate Contribution Evidence Engine (CC-EE)</h1>
-      <p class="art-lead">An AI research pipeline for the University of Zurich that reads sustainability reports, annual reports and SEC 10-K filings and turns them into structured, source-linked evidence.</p>
+      <p class="art-lead">At a high level, the <strong>Climate Contribution Evidence Engine (CC-EE)</strong> is an automated AI fact-checker built for finance researchers at the University of Zurich.</p>
+      <a class="art-jump" href="#technical-details">Jump to technical details ↓</a>
+    </div>
+
+    <section class="art-body art-overview" aria-labelledby="how-it-works">
+      <p>Every year, major corporations publish annual and sustainability reports hundreds of pages long, claiming they are fighting climate change. Economists want to study whether these promises actually line up with a company's financial behavior or if they are just vague marketing fluff (“greenwashing”). Because reading thousands of dense reports by hand is slow and subjective, this system uses AI to read the reports, extract source-linked evidence of stated climate commitments, and prepare that evidence for analysis alongside financial market data.</p>
+
+      <h2 class="art-subhead" id="how-it-works">How the system works in 5 simple steps</h2>
+      <ol class="art-steps">
+        <li>
+          <h3>Reading messy PDFs cleanly (<code>parser.py</code>)</h3>
+          <p>Corporate reports are full of multi-column layouts, tables, charts, and scanned pages that standard PDF readers often scramble into gibberish. This module maps the physical geometry of every page, drawing virtual boxes around text and tables, so it reads in the right order, strips out repetitive headers and page numbers, and slices the text cleanly by section.</p>
+        </li>
+        <li>
+          <h3>Keeping “receipts” for every single quote (the provenance ledger)</h3>
+          <p>In finance and academic research, you cannot rely on an AI that gives answers without showing its work. As the system extracts text, it logs a digital receipt for every snippet with the file's unique digital fingerprint, the exact page number, the section title, and the exact coordinates on the page. If a researcher questions a score, the system can highlight the exact paragraph on page 42 of the original PDF.</p>
+        </li>
+        <li>
+          <h3>Hunting for hard climate facts (<code>retriever.py</code>)</h3>
+          <p>The researchers wanted to track 15 specific climate indicators, such as concrete targets to cut carbon emissions. To find those needles in a haystack, the system combines <strong>exact keyword search</strong> to catch technical terms like “SBTi” or specific dates like “2050” with <strong>meaning-based search</strong> to recognize related phrases like <em>“decarbonization plan”</em> and <em>“transition roadmap”</em>. It also boosts passages containing hard numbers, like percentages or tons of carbon, over vague corporate slogans.</p>
+        </li>
+        <li>
+          <h3>Using an AI “judge” and testing for writing-style bias</h3>
+          <p>Once the system pulls the best candidate paragraphs across 392 major European companies, an AI model acts as an evaluator. Following a strict grading rubric, it uses labels such as <em>valid evidence</em>, <em>partial evidence</em>, <em>missing evidence</em>, or <em>false positive</em>. To see whether slick PR writing could sway the judge, the team ran a blinded experiment comparing original, more polished, and plainer versions of the same passages while keeping the facts identical. The AI gave the exact same grade <strong>88.7% of the time</strong> in that test.</p>
+        </li>
+        <li>
+          <h3>Connecting words to financial data</h3>
+          <p>Finally, the pipeline matches the company names in the PDFs to standard financial identifiers. This sets up a dataset so researchers can analyze real-world financial questions, such as whether companies with concrete climate plans invest differently, take on different debt, or are more profitable than companies that make vague promises.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="art-body art-technical" aria-labelledby="technical-details">
+      <h2 class="art-subhead" id="technical-details" tabindex="-1">Technical details</h2>
       <ul class="art-meta">
         <li>University of Zurich, Department of Finance</li>
         <li>LLM-as-judge</li>
@@ -37,9 +70,6 @@
         <li>Econometrics</li>
         <li>Python</li>
       </ul>
-    </div>
-
-    <div class="art-body">
       <p>The Climate Contribution Evidence Engine (CC-EE) combines layout-aware document parsing, hybrid retrieval, AI-assisted diagnostics, and financial-entity mapping in a reproducible research pipeline. It turns corporate sustainability reports, annual reports, and SEC 10-K filings into structured evidence linked to the source passages.</p>
 
       <p>At the ingestion layer, detailed in <code>parser.py</code>, the system handles complex multi-column PDF layouts using PyMuPDF for structural geometry extraction alongside EasyOCR for image-based pages (Standard PDF parsers read text sequentially from left to right, which hopelessly scrambles multi-column reports and tables across columns. PyMuPDF extracts raw text blocks along with their spatial x_0,y_0,x_1,y_1 coordinate bounding boxes, which the pipeline uses to reconstruct reading order based on horizontal and vertical gutters. For scanned pages or image-embedded graphics, fallback OCR is triggered so no text layer is dropped), preserving tabular alignment and section headings while filtering out uninformative margin noise (Running geometric heuristics to discard repeated running headers, footers, page numbers, and disclaimer footnotes that would otherwise pollute the vector search index with duplicated noise).</p>
@@ -55,7 +85,7 @@
       <p>The team also ran a blinded AI-polishing experiment to check whether the judge was sensitive to writing style. It compared labels for original, neutral, and polished versions of disclosure passages with the underlying facts held constant. The 88.7% exact agreement measures label stability in that experiment.</p>
 
       <p>The pipeline maps company names from reports to standard financial identifiers and checks whether those records can be linked to market data. Candidate passages and AI-assisted diagnostic labels are tracked separately from future human-validated research variables. The linkage work prepares the data for future analysis of how disclosure measures relate to firm size, capital expenditure, leverage, and profitability.</p>
-    </div>
+    </section>
 
     <footer class="art-foot">
       <a class="back" href="../#work">← Back to all projects</a>
