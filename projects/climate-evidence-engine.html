@@ -28,7 +28,7 @@
     <div class="art-header">
       <p class="kicker">AI Engineering · Case study · 2026</p>
       <h1>Climate Contribution Evidence Engine (CC-EE)</h1>
-      <p class="art-lead">At a high level, the <strong>Climate Contribution Evidence Engine (CC-EE)</strong> is an automated AI fact-checker built for finance researchers at the University of Zurich.</p>
+      <p class="art-lead">The <strong>Climate Contribution Evidence Engine (CC-EE)</strong> is an automated AI fact-checker for finance researchers at the University of Zurich. I designed, built, and ran the project on my own.</p>
       <a class="art-jump" href="#technical-details">Jump to technical details ↓</a>
     </div>
 
@@ -47,11 +47,11 @@
         </li>
         <li>
           <h3>Hunting for hard climate facts (<code>retriever.py</code>)</h3>
-          <p>The researchers wanted to track 15 specific climate indicators, such as concrete targets to cut carbon emissions. To find those needles in a haystack, the system combines <strong>exact keyword search</strong> to catch technical terms like “SBTi” or specific dates like “2050” with <strong>meaning-based search</strong> to recognize related phrases like <em>“decarbonization plan”</em> and <em>“transition roadmap”</em>. It also boosts passages containing hard numbers, like percentages or tons of carbon, over vague corporate slogans.</p>
+          <p>I configured the system to track 15 specific climate indicators, such as concrete targets to cut carbon emissions. To find those needles in a haystack, the system combines <strong>exact keyword search</strong> to catch technical terms like “SBTi” or specific dates like “2050” with <strong>meaning-based search</strong> to recognize related phrases like <em>“decarbonization plan”</em> and <em>“transition roadmap”</em>. It also boosts passages containing hard numbers, like percentages or tons of carbon, over vague corporate slogans.</p>
         </li>
         <li>
           <h3>Using an AI “judge” and testing for writing-style bias</h3>
-          <p>Once the system pulls the best candidate paragraphs across 392 major European companies, an AI model acts as an evaluator. Following a strict grading rubric, it uses labels such as <em>valid evidence</em>, <em>partial evidence</em>, <em>missing evidence</em>, or <em>false positive</em>. To see whether slick PR writing could sway the judge, the team ran a blinded experiment comparing original, more polished, and plainer versions of the same passages while keeping the facts identical. The AI gave the exact same grade <strong>88.7% of the time</strong> in that test.</p>
+          <p>Once the system pulls the best candidate paragraphs across 392 major European companies, an AI model acts as an evaluator. Following a strict grading rubric, it uses labels such as <em>valid evidence</em>, <em>partial evidence</em>, <em>missing evidence</em>, or <em>false positive</em>. To see whether slick PR writing could sway the judge, I ran a blinded experiment comparing original, more polished, and plainer versions of the same passages while keeping the facts identical. The AI gave the exact same grade <strong>88.7% of the time</strong> in that test.</p>
         </li>
         <li>
           <h3>Connecting words to financial data</h3>
@@ -82,7 +82,7 @@
 
       <p>The hybrid retrieval system groups candidate passages into versioned evidence packets that preserve the retrieved text, source locations, indicator definitions, and scoring criteria. An LLM-as-judge workflow applies a shared rubric and a structured response format to assign labels such as valid evidence, partial evidence, false positive, missing evidence, and needs context. The STOXX 600 latest-report sample produced 5,880 diagnostic evidence rows across 392 scored firms and 15 climate-transition indicators. Test-retest and reproducibility checks tracked how consistently the model assigned those labels.</p>
 
-      <p>The team also ran a blinded AI-polishing experiment to check whether the judge was sensitive to writing style. It compared labels for original, neutral, and polished versions of disclosure passages with the underlying facts held constant. The 88.7% exact agreement measures label stability in that experiment.</p>
+      <p>I also ran a blinded AI-polishing experiment to check whether the judge was sensitive to writing style. I compared labels for original, neutral, and polished versions of disclosure passages with the underlying facts held constant. The 88.7% exact agreement measures label stability in that experiment.</p>
 
       <p>The pipeline maps company names from reports to standard financial identifiers and checks whether those records can be linked to market data. Candidate passages and AI-assisted diagnostic labels are tracked separately from future human-validated research variables. The linkage work prepares the data for future analysis of how disclosure measures relate to firm size, capital expenditure, leverage, and profitability.</p>
     </section>
