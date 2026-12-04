@@ -83,8 +83,8 @@ img, video { display: block; max-width: 100%; }
   align-items: center;
   justify-content: space-between;
   padding: 28px var(--gutter);
-  color: #fff;
-  mix-blend-mode: difference;
+  color: var(--ink);
+  background: linear-gradient(var(--bg) 70%, transparent);
   pointer-events: none;
 }
 .site-header > * { pointer-events: auto; }
@@ -189,33 +189,29 @@ main { position: relative; z-index: 1; }
 
 /* Hero */
 .section--hero .section-inner { text-align: right; }
-.hero-hi { margin: 0 0 8px; font-size: clamp(20px, 1.8vw, 28px); }
 .hero-title {
   margin: 0;
-  /* 4.5vw keeps the longest line ("Clear decisions out.") on one line inside the 50vw column. */
-  font-size: clamp(40px, 4.5vw, 88px);
+  font-size: clamp(36px, 4vw, 76px);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
-.hero-title span { display: block; }
-.hero-sub { margin: 24px 0 0 auto; max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); color: #3a3a3a; }
-.hero-meta { margin-top: clamp(32px, 6vh, 80px); }
+.hero-sub { margin: 24px 0 0 auto; max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); color: #3a3a3a; text-wrap: pretty; }
+.hero-meta { margin: 0 0 clamp(20px, 4vh, 40px); }
 .hero-name { margin: 0; font-size: clamp(24px, 2.2vw, 34px); font-weight: 700; letter-spacing: -0.02em; }
-.hero-role { margin: 4px 0 0; display: flex; justify-content: flex-end; gap: 40px; color: var(--muted); font-size: 17px; }
-.hero-stack { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--faint); }
+.hero-role { margin: 4px 0 0; display: flex; justify-content: flex-end; gap: 16px; color: var(--muted); font-size: 17px; }
+.hero-stack { margin: 20px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); }
 
-.hero-title span,
-.hero-hi,
+.hero-title,
 .hero-sub,
-.hero-meta {
+.hero-meta,
+.hero-stack {
   animation: rise .9s var(--ease) both;
 }
-.hero-sub { animation-delay: .5s; }
-.hero-title span:nth-child(1) { animation-delay: .15s; }
-.hero-title span:nth-child(2) { animation-delay: .3s; }
-.hero-title span:nth-child(3) { animation-delay: .45s; }
-.hero-meta { animation-delay: .7s; }
+.hero-title { animation-delay: .12s; }
+.hero-sub { animation-delay: .24s; }
+.hero-stack { animation-delay: .36s; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 .scroll-cue {
@@ -299,7 +295,7 @@ main { position: relative; z-index: 1; }
   background: rgba(255, 255, 255, .6);
 }
 
-/* Journey */
+/* Experience & education */
 .timeline {
   list-style: none;
   margin: 0;
@@ -312,26 +308,37 @@ main { position: relative; z-index: 1; }
   left: 7px; top: 10px; bottom: 10px;
   border-left: 2px dashed var(--faint);
 }
-.timeline li {
+.timeline > li {
   position: relative;
   display: grid;
-  grid-template-columns: 96px 1fr;
-  column-gap: 16px;
-  padding: 12px 0;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 16px 0;
 }
-.timeline li::before {
+.timeline > li::before {
   content: "";
   position: absolute;
-  left: -27px; top: 19px;
+  left: -27px; top: 23px;
   width: 14px; height: 14px;
   border-radius: 50%;
   background: var(--bg);
   border: 3px solid var(--ink);
 }
-.timeline li:first-child::before { background: var(--ink); }
-.tl-year { grid-row: span 2; font-size: 15px; font-weight: 700; color: var(--muted); padding-top: 4px; }
-.tl-org { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
-.tl-role { color: var(--muted); font-size: 16px; }
+.timeline > li:first-child::before { background: var(--ink); }
+.tl-year { font-size: 15px; font-weight: 700; color: var(--muted); padding-top: 3px; }
+.tl-year time { white-space: nowrap; }
+.tl-org { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.tl-role { margin: 3px 0 0; color: var(--muted); font-size: 16px; }
+.tl-detail { margin: 6px 0 0; max-width: 56ch; color: #3a3a3a; font-size: 16px; }
+.tl-roles, .education { list-style: none; margin: 0; padding: 0; }
+.tl-roles { margin-top: 8px; padding-left: 14px; border-left: 1px solid var(--line); }
+.tl-roles > li + li { margin-top: 16px; }
+.tl-roles .tl-role { color: var(--ink); }
+#education { scroll-margin-top: 112px; }
+.education > li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
 
 .wordmarks {
   list-style: none;
@@ -461,23 +468,31 @@ main { position: relative; z-index: 1; }
   .end-sub { margin: -12px 0 20px; }
   .contact dt { margin-top: 12px; font-size: 14px; }
   .contact dd { font-size: 20px; }
-  .section--hero .section-inner { text-align: left; }
-  .hero-role { justify-content: flex-start; gap: 16px; }
-  .hero-meta { margin-top: 28px; }
+  .section--hero .section-inner {
+    text-align: left;
+    background: linear-gradient(var(--bg) calc(100% - 24px), transparent);
+  }
+  .hero-role { justify-content: flex-start; flex-wrap: wrap; gap: 2px 16px; }
   .scroll-cue { display: none; }
   .work-body { padding-left: 0; }
   .shots { grid-template-columns: 1fr 1fr; }
   .articles { columns: 1; }
-  .timeline li { grid-template-columns: 1fr; }
-  .tl-year { grid-row: auto; padding-top: 0; }
-  .hero-sub { margin-right: 0; font-size: 16px; }
+  .timeline > li { grid-template-columns: minmax(0, 1fr); }
+  .timeline > li::before { top: 20px; }
+  .tl-year { padding-top: 0; }
+  .hero-sub { margin-left: 0; }
   /* The stack line would sit over the puppet here. */
   .hero-stack { display: none; }
-  .hero-role { flex-wrap: wrap; gap: 2px 16px; }
   .cta-btn { flex: 1 1 auto; text-align: center; padding: 12px 20px; }
   .cta { margin-bottom: 2px; }
   .section--contact .section-title { font-size: clamp(30px, 8vw, 38px); }
   .end-sub { font-size: 16px; }
+}
+
+@media (max-width: 1023px) and (max-height: 760px) {
+  .scene-layer[data-scene="1"] video {
+    width: min(100%, calc(clamp(20svh, 100svh - 445px, 50svh) * 720 / 744));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
